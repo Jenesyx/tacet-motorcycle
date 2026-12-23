@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TACET One, the silent electric motorcycle</title>
+    <meta name="description" content="TACET One is an electric motorcycle reduced to five parts. Watch it build itself, switch on its lights and take the road." />
+    <meta name="theme-color" content="#07080a" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="TACET One" />
+    <meta property="og:description" content="An electric motorcycle reduced to five parts." />
+    <meta property="og:image" content="/img/ride.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="is-loading">
+    <a class="skip" href="#finish">Skip the build film</a>
+
+    <div class="loader" id="loader" role="status" aria-label="Loading TACET One">
+      <div class="loader__mark" aria-hidden="true"><i></i><b></b></div>
+      <p class="loader__count" aria-hidden="true"><span id="loader-count">0</span></p>
+      <p class="loader__phrase" id="loader-phrase" aria-hidden="true">Charging</p>
+    </div>
+
+    <canvas id="film" aria-hidden="true"></canvas>
+
+    <header class="nav" id="nav">
+      <a class="nav__logo" href="#top" aria-label="TACET, back to top">
+        <svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M0 7h34v2.4H0z" /><path d="M8 9.4h18V18H8z" /></svg>
+        <span>TACET</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#build" data-goto="battery">Build</a>
+        <a href="#build" data-goto="road">Ride</a>
+        <a href="#finish">Finish</a>
+        <a href="#numbers">Numbers</a>
+      </nav>
+      <div class="nav__end">
+        <button class="sound" id="sound" type="button" aria-pressed="false">
+          <span class="sound__icon" data-icon="speaker-slash"></span><span class="sound__label">Sound off</span>
+        </button>
+        <a class="btn btn--small" href="#reserve">Reserve yours</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="story" id="story">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__copy">
+            <h1 id="hero-title" class="display" data-split>Built in silence.</h1>
+            <p class="hero__sub" data-rise>TACET One is an electric motorcycle reduced to five parts. Watch them come together.</p>
+            <div class="hero__cta" data-rise>
+              <a class="btn" href="#reserve">Reserve yours</a>
+              <a class="btn btn--ghost" href="#build" data-goto="road">See it on the road</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="build" id="build" aria-label="How TACET One comes together">
+          <div class="build__stage">
+            <article class="chapter chapter--left" data-chapter="battery">
+              <h2 class="display">The battery goes in first.</h2>
+              <p>It sits low between the axles and carries part of the load, so the frame around it can stay thin.</p>
+            </article>
+            <article class="chapter chapter--right" data-chapter="motor">
+              <h2 class="display">One motor, one gear.</h2>
+              <p>Wound in copper and bolted straight to the frame. It pulls from a standstill with no clutch and no shifting.</p>
+            </article>
+            <article class="chapter chapter--low" data-chapter="wheels">
+              <h2 class="display">Now it can stand.</h2>
+              <p>Solid carbon discs, front and rear. Fewer edges for the wind to catch, so there is less to hear.</p>
+            </article>
+            <article class="chapter chapter--left" data-chapter="body">
+              <h2 class="display">One shell closes it.</h2>
+              <p>Nose, tank and tail are a single form. Four bolts hold it down.</p>
+            </article>
+            <article class="chapter chapter--right" data-chapter="lights">
+              <h2 class="display">Lights on.</h2>
+              <p>A single white bar in front. A thin red line behind.</p>
+            </article>
+            <article class="chapter chapter--road" data-chapter="road">
+              <h2 class="display">Leave without a sound.</h2>
+              <p>From here on, all you hear is tyre and wind.</p>
+            </article>
+
+            <p class="speed" id="speed" aria-hidden="true"><span id="speed-value">0</span><small>km/h</small></p>
+
+            <ol class="rail" id="rail" aria-label="Build chapters">
+              <li><button type="button" data-goto="battery"><span>Battery</span></button></li>
+              <li><button type="button" data-goto="motor"><span>Motor</span></button></li>
+              <li><button type="button" data-goto="wheels"><span>Wheels</span></button></li>
+              <li><button type="button" data-goto="body"><span>Body</span></button></li>
+              <li><button type="button" data-goto="lights"><span>Lights</span></button></li>
+              <li><button type="button" data-goto="road"><span>Road</span></button></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="finish" id="finish" aria-labelledby="finish-title">
+          <div class="finish__stage">
+            <h2 id="finish-title" class="display">Choose your finish.</h2>
+            <fieldset class="swatches">
+              <legend class="vh">Body finish</legend>
+              <div class="swatches__row" id="swatches"></div>
+              <p class="swatches__note" id="finish-note" aria-live="polite"></p>
+            </fieldset>
+          </div>
+        </section>
+      </div>
+
+      <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+        <figure class="numbers__photo" data-reveal>
+          <img src="/img/motor.webp" width="1200" height="1500" loading="lazy" alt="The copper-ringed motor bolted into the aluminium frame beside the finned battery case" />
+        </figure>
+        <div class="numbers__body">
+          <h2 id="numbers-title" class="display" data-reveal>Five parts, four numbers.</h2>
+          <dl class="stats">
+            <div class="stat stat--big" data-reveal>
+              <dt>City range on one charge</dt>
+              <dd><span data-count="320">320</span><small>km</small></dd>
+            </div>
+            <div class="stat" data-reveal>
+              <dt>Ready to ride</dt>
+              <dd><span data-count="190">190</span><small>kg</small></dd>
+            </div>
+            <div class="stat" data-reveal>
+              <dt>Peak power</dt>
+              <dd><span data-count="120">120</span><small>kW</small></dd>
+            </div>
+            <div class="stat stat--wide" data-reveal>
+              <dt>Fast charge to 80 percent</dt>
+              <dd><span data-count="25">25</span><small>min</small></dd>
+            </div>
+          </dl>
+          <p class="numbers__note">Design targets for a concept machine, not certified test results.</p>
+        </div>
+      </section>
+
+      <section class="ride" aria-labelledby="ride-title">
+        <div class="ride__frame">
+          <img src="/img/ride.webp" width="2400" height="1354" loading="lazy" alt="A rider in black on TACET One, crossing a wet mountain pass at blue hour with the headlight bar on" />
+        </div>
+        <h2 id="ride-title" class="display">Made for the hour when the road is yours.</h2>
+      </section>
+
+      <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+        <div class="reserve__inner">
+          <div class="reserve__copy">
+            <h2 id="reserve-title" class="display">Reserve yours.</h2>
+            <p>Tell us who you are and which finish you want. We hold a build slot under your name.</p>
+            <div class="faq">
+              <details name="faq">
+                <summary>Do I pay anything now?</summary>
+                <p>No. A slot costs nothing until you confirm the build.</p>
+              </details>
+              <details name="faq">
+                <summary>Can I charge it at home?</summary>
+                <p>Yes. Any household socket works overnight, and it takes a fast charger on the road.</p>
+              </details>
+              <details name="faq">
+                <summary>Can I change the finish later?</summary>
+                <p>Yes, until the shell goes to paint. Four bolts also make it easy to swap.</p>
+              </details>
+            </div>
+          </div>
+          <form class="form" id="form" novalidate>
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" />
+              <p class="field__error" id="e-name" hidden>Please enter your name.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" />
+              <p class="field__error" id="e-email" hidden>Please enter a valid email, like name@mail.com.</p>
+            </div>
+            <div class="field">
+              <label for="f-finish">Finish</label>
+              <div class="select"><select id="f-finish" name="finish"></select><span data-icon="caret-down"></span></div>
+            </div>
+            <button class="btn btn--full" type="submit">Reserve yours</button>
+          </form>
+          <div class="done" id="done" tabindex="-1" hidden>
+            <span class="done__icon" data-icon="check"></span>
+            <h3 class="display" id="done-title">Graphite it is.</h3>
+            <p id="done-text"></p>
+            <button class="btn btn--ghost" type="button" id="again">Change details</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__row">
+        <p class="footer__note">TACET is a fictional brand made for a design concept. The reservation form stays in your browser and sends nothing.
+          <span class="footer__credit">Created and designed by Arta Bidkhori, <a href="https://artabidkhori.com" target="_blank" rel="noopener">artabidkhori.com</a></span></p>
+        <nav aria-label="Footer">
+          <a href="#build" data-goto="battery">Build</a>
+          <a href="#build" data-goto="road">Ride</a>
+          <a href="#finish">Finish</a>
+          <a href="#numbers">Numbers</a>
+        </nav>
+      </div>
+      <p class="footer__word" aria-hidden="true">TACET</p>
+    </footer>
+  </body>
+</html>
